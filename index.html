@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوحدة الثانية - تاريخ الأردن | اختبار تفاعلي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a5f7a;
+            --light-blue: #2a86b9;
+            --dark-blue: #0a2647;
+            --aqua-blue: #57c5b6;
+            --teal-blue: #159895;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --green: #2E8B57;
+            --light-green: #3CB371;
+            --red: #DC143C;
+            --light-red: #FF6B6B;
+            --gray: #444;
+            --light-gray: #E0E0E0;
+            --dark-gray: #333;
+            --shadow: rgba(26, 95, 122, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* تأثير الاحتفال - كلمة "فخورة☝🏻" من جنب الشاشة */
+        .side-message {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 48px;
+            font-weight: bold;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9998;
+            white-space: nowrap;
+            animation: slideInOut 1s ease-out forwards;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .side-message.left {
+            left: 20px;
+        }
+        
+        .side-message.right {
+            right: 20px;
+        }
+        
+        @keyframes slideInOut {
+            0% { opacity: 0; transform: translateY(-50%) translateX(-50px); }
+            20% { opacity: 1; transform: translateY(-50%) translateX(0); }
+            80% { opacity: 1; transform: translateY(-50%) translateX(0); }
+            100% { opacity: 0; transform: translateY(-50%) translateX(50px); }
+        }
+        
+        .error-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(220, 20, 60, 0.95);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 28px;
+            font-weight: bold;
+            z-index: 10000;
+            white-space: nowrap;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            animation: fadeOut 0.5s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); visibility: hidden; }
+        }
+        
+        .loading-bunny {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 9997;
+            transition: transform 0.3s ease;
+            font-size: 30px;
+            background: linear-gradient(135deg, #fff0f0, #ffe0e0);
+            border: 2px solid #ffb6c1;
+        }
+        
+        .loading-bunny:hover {
+            transform: scale(1.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(10, 38, 71, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(26, 95, 122, 0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .good-luck {
+            background: rgba(255,215,0,0.2);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-right: 3px solid gold;
+            border-left: 3px solid gold;
+        }
+        
+        .timer-container {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            min-width: 250px;
+        }
+        
+        .timer-icon {
+            font-size: 28px;
+        }
+        
+        .timer-text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .timer {
+            font-size: 32px;
+            font-weight: 700;
+            direction: ltr;
+            font-family: monospace;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 8px;
+            min-width: 140px;
+            text-align: center;
+        }
+        
+        .start-btn {
+            background-color: var(--aqua-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(87, 197, 182, 0.3);
+        }
+        
+        .start-btn:hover {
+            background-color: var(--teal-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(87, 197, 182, 0.4);
+        }
+        
+        .progress-section {
+            padding: 20px 30px;
+            background-color: var(--off-white);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 12px;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--aqua-blue) 0%, var(--primary-blue) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 18px;
+            white-space: nowrap;
+        }
+        
+        main {
+            padding: 30px;
+        }
+        
+        .questions-container {
+            margin-bottom: 40px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .questions-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .questions-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .questions-container::-webkit-scrollbar-thumb {
+            background: var(--light-blue);
+            border-radius: 4px;
+        }
+        
+        .question-item {
+            background-color: var(--off-white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+        
+        .question-item:hover {
+            box-shadow: 0 5px 15px rgba(10, 38, 71, 0.1);
+            border-color: rgba(26, 95, 122, 0.2);
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--teal-blue) 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .question-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            flex-grow: 1;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--gray);
+            line-height: 1.6;
+            padding-right: 10px;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option {
+            background-color: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-blue);
+            background-color: rgba(26, 95, 122, 0.03);
+        }
+        
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--off-white);
+            border-radius: 50%;
+            font-weight: 700;
+            color: var(--gray);
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .option.correct {
+            background-color: rgba(46, 139, 87, 0.08);
+            border-color: var(--green);
+        }
+        
+        .option.correct .option-letter {
+            background-color: var(--green);
+            color: white;
+            border-color: var(--green);
+        }
+        
+        .option.incorrect {
+            background-color: rgba(220, 20, 60, 0.08);
+            border-color: var(--red);
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+        
+        .option.selected:not(.correct):not(.incorrect) {
+            border-color: var(--primary-blue);
+            background-color: rgba(26, 95, 122, 0.05);
+        }
+        
+        .option.selected:not(.correct):not(.incorrect) .option-letter {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .stats-section {
+            background-color: var(--off-white);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .stats-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-correct .stat-value {
+            color: var(--green);
+        }
+        
+        .stat-incorrect .stat-value {
+            color: var(--red);
+        }
+        
+        .stat-remaining .stat-value {
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .result-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.03) 0%, rgba(87, 197, 182, 0.03) 100%);
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+            border: 1px solid rgba(26, 95, 122, 0.1);
+        }
+        
+        .result-section.show {
+            display: block;
+        }
+        
+        .result-title {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .result-score {
+            font-size: 60px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .result-details {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+        
+        .result-time {
+            font-size: 18px;
+            background-color: var(--off-white);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, var(--aqua-blue) 0%, var(--primary-blue) 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(26, 95, 122, 0.3);
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(26, 95, 122, 0.4);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .signature {
+            font-family: 'Noto Sans Arabic', cursive;
+            font-size: 22px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="loading-bunny" id="bunnyLoader">
+    <span>🐇</span>
+</div>
+
+<div class="container">
+    <header>
+        <div class="header-content">
+            <div class="header-text">
+                <h1>أسئلة الوحدة الثانية - تاريخ الأردن</h1>
+                <div class="subtitle">الوحدة الثانية: نشأة الإمارة وتأسيس الدولة</div>
+                <div class="good-luck">☝🏻♡ بالتوفيق صبصب إن شاء الله أعلى العلامات ☝🏻♡</div>
+            </div>
+            <div class="timer-container">
+                <div class="timer-icon">
+                    <i class="far fa-clock"></i>
+                </div>
+                <div>
+                    <div class="timer-text">الوقت المستغرق</div>
+                    <div class="timer" id="timer">00:00:00</div>
+                </div>
+            </div>
+        </div>
+        <button class="start-btn" id="start-btn">
+            <i class="fas fa-play"></i>
+            <span>بدء الاختبار</span>
+        </button>
+    </header>
+    
+    <section class="progress-section">
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">0% مكتمل</div>
+        </div>
+    </section>
+    
+    <main>
+        <div class="questions-container" id="questions-container"></div>
+        
+        <div class="stats-section">
+            <div class="stats-title">
+                <i class="fas fa-chart-bar"></i>
+                <span>إحصائيات الاختبار</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box stat-correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">إجابة صحيحة</div>
+                </div>
+                <div class="stat-box stat-incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">إجابة خاطئة</div>
+                </div>
+                <div class="stat-box stat-remaining">
+                    <div class="stat-value" id="remaining-count">100</div>
+                    <div class="stat-label">أسئلة متبقية</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="result-section" id="result-section">
+            <div class="result-title">نتيجة الاختبار</div>
+            <div class="result-score" id="final-score">0%</div>
+            <div class="result-details" id="result-details"></div>
+            <div class="result-time" id="result-time"></div>
+            <button class="restart-btn" id="restart-btn">
+                <i class="fas fa-redo"></i>
+                <span>إعادة الاختبار</span>
+            </button>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-text">تم تصميمه بواسطة مسموس 🦁</div>
+        <div class="signature">الوحدة الثانية - تاريخ الأردن</div>
+    </footer>
+</div>
+
+<script>
+    // الأسئلة الجديدة (الوحدة الثانية) - 100 سؤال
+    const questionsData = [
+        { id:1, question:"من قاد الثورة العربية الكبرى التي أعلنت من مكة المكرمة في 10 حزيران 1916؟", options:["الأمير فيصل بن الحسين","الشريف الحسين بن علي","الأمير عبد الله الأول","الملك الحسين بن طلال"], correctAnswer:1 },
+        { id:2, question:"متى وصلت طلائع قوات الثورة العربية الشمالية إلى العقبة؟", options:["حزيران 1916","تموز 1917","آذار 1921","كانون الأول 1917"], correctAnswer:1 },
+        { id:3, question:"أي من المعارك التالية لم تذكر أنها وقعت على الأراضي الأردنية خلال الثورة العربية الكبرى؟", options:["معركة الجفر","معركة ميسلون","معركة الطفيلة","معركة وادي موسى"], correctAnswer:1 },
+        { id:4, question:"بعد خروج بلاد الشام من الحكم العثماني، تأسست المملكة العربية السورية في دمشق بقيادة:", options:["الشريف الحسين بن علي","الأمير عبد الله الأول","الأمير فيصل بن الحسين","الشيخ رفيقان المجالي"], correctAnswer:2 },
+        { id:5, question:"أي من الألوية التالية لم يكن من التقسيمات الإدارية للأردن التابعة للمملكة العربية السورية؟", options:["لواء الكرك","لواء البلقاء","لواء حوران","لواء نابلس"], correctAnswer:3 },
+        { id:6, question:"في أي مؤتمر عرض الأمير فيصل مطالب العرب بالحرية والاستقلال والوحدة؟", options:["مؤتمر سان ريمو","مؤتمر القاهرة","مؤتمر الصلح في فرساي","مؤتمر أم قيس"], correctAnswer:2 },
+        { id:7, question:"ما اسم اللجنة الدولية الأمريكية التي تجولت في بلاد الشام للتحقيق في مطالب الأهالي؟", options:["لجنة بيل","لجنة كنج - كربن","لجنة شو","لجنة بيك"], correctAnswer:1 },
+        { id:8, question:"في مؤتمر سان ريمو (1920)، قرر الحلفاء وضع الأردن وفلسطين تحت:", options:["الانتداب الفرنسي","الانتداب الإيطالي","الانتداب البريطاني","الإدارة الدولية"], correctAnswer:2 },
+        { id:9, question:"أين وقعت المعركة غير المتكافئة التي انتهت باحتلال الفرنسيين لدمشق؟", options:["معركة الجفر","معركة ميسلون","معركة الكرك","معركة عمان"], correctAnswer:1 },
+        { id:10, question:"من هو المندوب السامي البريطاني الذي دعا زعامات الأردن للاجتماع في السلط في 21 آب 1920؟", options:["تشرشل","هربرت صموئيل","الكابتن بيك","جون كلوب"], correctAnswer:1 },
+        { id:11, question:"أي من البنود التالية لم يكن من توصيات اجتماع أم قيس؟", options:["تشكيل حكومة عربية على رأسها أمير عربي","منع الهجرة اليهودية إلى البلاد","ضم شرقي الأردن إلى فلسطين","إنشاء جيش وطني"], correctAnswer:2 },
+        { id:12, question:"أي من الحكومات المحلية التالية كان مركزها مدينة إربد؟", options:["حكومة السلط","حكومة عجلون","حكومة الكرك","حكومة جرش"], correctAnswer:1 },
+        { id:13, question:"من كان رئيس حكومة الكرك المحلية؟", options:["علي خلف الشرابري","مظهر أرسلان","رفيقان المجالي","محمد علي المغربي"], correctAnswer:2 },
+        { id:14, question:"أي من الصفات التالية لم تكن من سمات الحكومات المحلية في شرقي الأردن؟", options:["كانت قوية وذات سيادة دولية","كانت ضعيفة وذات صيغة عشائرية","لم تتلق مساعدات مالية خارجية","ليس لها صفة دولية"], correctAnswer:0 },
+        { id:15, question:"متى وصل الأمير عبد الله بن الحسين إلى معان؟", options:["10 حزيران 1916","21 تشرين الثاني 1920","2 آذار 1921","25 أيار 1923"], correctAnswer:1 },
+        { id:16, question:"ما اسم الجريدة التي أصدرها الأمير عبد الله أثناء إقامته في معان؟", options:["الحق يعلو","الدق يعلو","صوت الأردن","النهضة العربية"], correctAnswer:1 },
+        { id:17, question:"في أي مؤتمر تقرر إنشاء إمارة شرقي الأردن بقيادة الأمير عبد الله؟", options:["مؤتمر سان ريمو","مؤتمر القاهرة (1921)","مؤتمر القدس","مؤتمر أم قيس"], correctAnswer:1 },
+        { id:18, question:"من كان رئيس وزراء المستعمرات البريطاني الذي ترأس مؤتمر القاهرة (1921)؟", options:["هربرت صموئيل","ونستون تشرشل","فردريك بيك","الملك فيصل"], correctAnswer:1 },
+        { id:19, question:"نتيجة لاجتماع القدس (28-30 آذار 1921) بين الأمير عبد الله وتشرشل، تم الاتفاق على:", options:["ضم الأردن إلى فلسطين","إقامة حكومة وطنية في شرقي الأردن برئاسة الأمير عبد الله","إنهاء الانتداب البريطاني فورًا","تطبيق وعد بلفور على شرقي الأردن"], correctAnswer:1 },
+        { id:20, question:"من عينه الأمير عبد الله كأول رئيس لمجلس المشاورين (رئيس الحكومة)؟", options:["رشيد طليع","علي خلف الشرابري","مظهر أرسلان","حسين الطراونة"], correctAnswer:0 },
+        { id:21, question:"في أي تاريخ تم تحديدًا استثناء شرقي الأردن من وعد بلفور حسب صك الانتداب؟", options:["10 حزيران 1916","2 تموز 1919","24 تموز 1924","25 أيار 1946"], correctAnswer:2 },
+        { id:22, question:"أي مادة من صك الانتداب نصت على استثناء شرقي الأردن من وعد بلفور؟", options:["المادة 22","المادة 25","المادة 1","المادة 5"], correctAnswer:1 },
+        { id:23, question:"في أي عام زار الأمير عبد الله لندن لعرض مطالب الاستقلال؟", options:["1920","1922","1923","1928"], correctAnswer:1 },
+        { id:24, question:"في أي تاريخ أعلن هربرت صموئيل عن اعتراف بريطانيا بوجود حكومة مستقلة في شرق الأردن؟", options:["21 آب 1920","25 أيار 1923","20 شباط 1928","25 أيار 1946"], correctAnswer:1 },
+        { id:25, question:"ما الشرط الذي وضعته بريطانيا للاعتراف بالحكومة المستقلة في شرق الأردن؟", options:["أن تدفع الأردن نفقات الاحتلال","أن تكون الحكومة دستورية وتمكن بريطانيا من الوفاء بالتزاماتها الدولية","أن تنضم الأردن إلى سوريا","أن تقبل الأردن بهجرة يهودية"], correctAnswer:1 },
+        { id:26, question:"أي من التحديات التالية لم تواجهها الإمارة في بداياتها (1921-1928)؟", options:["الضغوط الفرنسية من سوريا","مخاطر المطامع الصهيونية بضم الأردن لفلسطين","غزوات الوهابيين من نجد","احتلال إسرائيل للضفة الغربية"], correctAnswer:3 },
+        { id:27, question:"في أي عام وقعت الاتفاقية الأردنية البريطانية؟", options:["1921","1923","1928","1946"], correctAnswer:2 },
+        { id:28, question:"أي من البنود التالية لم يكن من بنود الاتفاقية الأردنية البريطانية (1928)؟", options:["وضع قانون أساسي للبلد","حق بريطانيا في وجود قواتها في الأردن","التزام بريطانيا بتقديم معونة مالية سنوية","منع بريطانيا من الإشراف على الموارد الطبيعية"], correctAnswer:3 },
+        { id:29, question:"وفقًا للاتفاقية الأردنية البريطانية (1928)، ما المبلغ الذي تكلفت به الحكومة الأردنية regarding حدود شرقي الأردن؟", options:["ثلث النفقات","نصف النفقات","سدس النفقات","كل النفقات"], correctAnswer:2 },
+        { id:30, question:"أي من العوامل التالية لم يكن سببًا لتأخير بريطانيا في توقيع الاتفاقية منذ 1923؟", options:["رفض الملك الحسين بن علي للتوقيع على المعاهدة البريطانية-الحجازية","وقوع حوادث أمنية وتمرد في الإمارة","غزوات الوهابيين من نجد","قيام الحرب العالمية الثانية"], correctAnswer:3 },
+        { id:31, question:"ما اسم الوثيقة الوطنية التي خرج بها المؤتمر الوطني الأردني الأول؟", options:["الميثاق الأردني","الدستور الأردني","قانون الانتخاب","اتفاقية القدس"], correctAnswer:0 },
+        { id:32, question:"من ترأس المؤتمر الوطني الأردني الأول؟", options:["الأمير عبد الله","رشيد طليع","حسين الطراونة","علي خلف الشرابري"], correctAnswer:2 },
+        { id:33, question:"أي من البنود التالية لم يكن من بنود الميثاق الأردني؟", options:["إمارة شرقي الأردن دولة عربية مستقلة ذات سيادة","رفض وعد بلفور","الاعتراف بالانتداب كسيادة كاملة لبريطانيا","الدعوة إلى انتخابات نيابية"], correctAnswer:2 },
+        { id:34, question:"في أي مدينة عقد المؤتمر الوطني الأردني الثالث؟", options:["عمان","إربد","السلط","الكرك"], correctAnswer:1 },
+        { id:35, question:"متى نشر القانون الأساسي (الدستور) الأول لإمارة شرقي الأردن؟", options:["1921","1923","1928","1947"], correctAnswer:2 },
+        { id:36, question:"وفقًا للقانون الأساسي (1928)، من كان رئيس المجلس التشريعي؟", options:["الأمير","رئيس الوزراء","المندوب السامي البريطاني","رئيس المحكمة العليا"], correctAnswer:1 },
+        { id:37, question:"أي من الأحزاب التالية كان من أوائل الأحزاب في عهد الإمارة؟", options:["حزب البعث","حزب الاستقلال السوري","حزب التحرير","حزب جبهة العمل الإسلامي"], correctAnswer:1 },
+        { id:38, question:"أي من الصفات التالية لم تكن من سمات الأحزاب السياسية في عهد الإمارة؟", options:["قصر عمرها","الطابع التجميعي والشخصي","امتلاك رؤية سياسية شاملة","التعرض للتضييق من الحكومات والانتداب"], correctAnswer:2 },
+        { id:39, question:"متى أجريت أول انتخابات للمجلس التشريعي الأردني؟", options:["بداية 1929","1928","1931","1942"], correctAnswer:0 },
+        { id:40, question:"كم كان عدد أعضاء المجلس التشريعي الأول (منتخبين + معينين)؟", options:["16 عضوا","22 عضوا","6 أعضاء","30 عضوا"], correctAnswer:1 },
+        { id:41, question:"في عهد أي مجلس تشريعي أبرمت المعاهدة الأردنية البريطانية التي حلت محل اتفاقية 1928؟", options:["المجلس الأول","المجلس الثالث","المجلس الخامس","المجلس السادس"], correctAnswer:2 },
+        { id:42, question:"متى أعلن الدستور الأردني الأول الذي غير اسم الإمارة إلى المملكة الأردنية الهاشمية؟", options:["1928","1934","1947","1952"], correctAnswer:2 },
+        { id:43, question:"ما الاسم الذي اتخذته البلاد بموجب قانون عام 1927؟", options:["إمارة الشرق العربي","إمارة شرقي الأردن","المملكة الأردنية الهاشمية","دولة الأردن العربية"], correctAnswer:1 },
+        { id:44, question:"أي من الألوية التالية لم يكن من التقسيم الإداري لعام 1927؟ (جميعها كانت ألوية)", options:["لواء عجلون","لواء البلقاء","لواء الكرك","جميعها كانت ألوية"], correctAnswer:3 },
+        { id:45, question:"أي لواء كان مركزه مدينة إربد حسب تقسيم 1927؟", options:["لواء عجلون","لواء البلقاء","لواء الكرك","لواء معان"], correctAnswer:0 },
+        { id:46, question:"متى صدر أول قانون للبلديات في إمارة شرقي الأردن؟", options:["1921","1925","1928","1930"], correctAnswer:1 },
+        { id:47, question:"وفقًا للقانون الأساسي (1928)، أي من المحاكم التالية تختص بالأحوال المدنية للمسلمين؟", options:["المحاكم المدنية","المحاكم الشرعية الإسلامية","محاكم الطوائف المسيحية","المحاكم الخاصة"], correctAnswer:1 },
+        { id:48, question:"على ماذا اعتمدت الإمارة بشكل كبير في تمويلها خلال فترة الانتداب؟", options:["الضرائب المحلية","المعونة البريطانية","القروض العربية","عائدات النفط"], correctAnswer:1 },
+        { id:49, question:"من الذي كان له حق الإشراف على الشؤون المالية في الإمارة؟", options:["الأمير عبد الله","رئيس الوزراء","المستشار المالي البريطاني","وزير المالية الأردني"], correctAnswer:2 },
+        { id:50, question:"من أين تشكلت النواة الأولى للجيش العربي الأردني؟", options:["من متطوعين محليين فقط","من القوة العسكرية التي رافقت الأمير عبد الله من الحجاز","من بقايا الجيش العثماني","من قوات الانتداب البريطاني"], correctAnswer:1 },
+        { id:51, question:"ما اسم القوة التي أنشأها الكابتن بيك ومهمتها حماية طريق عمان - القدس؟", options:["قوة الدرك","الكتيبة النظامية","القوة السيارة","قوة الهجانة"], correctAnswer:2 },
+        { id:52, question:"كم كان عدد أفراد الجيش العربي عام 1945؟", options:["400 جندي","8000 جندي","150 فارس","25000 جندي"], correctAnswer:1 },
+        { id:53, question:"من كان قائد الجيش العربي (اللواء) من 1923-1939؟", options:["جون كلوب","فردريك بيك","هربرت صموئيل","الكابتن بيك"], correctAnswer:1 },
+        { id:54, question:"متى تم تعريب قيادة الجيش العربي؟", options:["1939","1946","1956","1967"], correctAnswer:2 },
+        { id:55, question:"كم كان عدد المدارس في الأردن عند تأسيس الإمارة؟", options:["10 مدارس","25 مدرسة","40 مدرسة","53 مدرسة"], correctAnswer:1 },
+        { id:56, question:"أي من المدن التالية لم تكن فيها مدرسة ثانوية في عام 1923؟", options:["السلط","إربد","الكرك","معان"], correctAnswer:3 },
+        { id:57, question:"في أي عام وصل عدد المدارس إلى 40 مدرسة وبدأ التعليم المهني؟", options:["1921","1923","1928","1934"], correctAnswer:2 },
+        { id:58, question:"أي نوع من المدارس تم إنشاؤه خصيصًا لخدمة أطفال البدو؟", options:["المدارس الصناعية","المدارس الداخلية","مدارس الطوائف","المدارس الدولية"], correctAnswer:1 },
+        { id:59, question:"أين كانت توجد مدرسة للبدو في عام 1934؟", options:["عمان والزرقاء","رم وبابرة","إربد والكرك","معان والعقبة"], correctAnswer:1 },
+        { id:60, question:"أي من المجموعات التالية هاجرت إلى الأردن في العهد العثماني واستقرت فيه؟", options:["الأرمن واليونانيين","الشيشان والشركس","الأكراد والتركمان","المصريين والسودانيين"], correctAnswer:1 },
+        { id:61, question:"أي من المدن التالية لم تذكر كمكان استقر فيه الشيشان والشركس؟", options:["الزرقاء والأزرق","عمان ووادي السير","إربد والكرك","ناعور وصويح"], correctAnswer:2 },
+        { id:62, question:"كم كان عدد سكان الإمارة تقريبًا عند التأسيس؟", options:["100 ألف نسمة","300 ألف نسمة","500 ألف نسمة","مليون نسمة"], correctAnswer:1 },
+        { id:63, question:"أي من الفئات التالية شكلت غالبية سكان المدن في عهد الإمارة؟", options:["كبار الملاكين والتجار","الحرفيون وأصحاب المحلات والعمال","المزارعون","البدو الرحل"], correctAnswer:1 },
+        { id:64, question:"ما نسبة السكان المستقرين في المدن والقرى عند تأسيس الإمارة؟", options:["5%","25%","46.6%","70%"], correctAnswer:0 },
+        { id:65, question:"برز العمل النسائي التطوعي في الأردن بشكل ملحوظ في:", options:["العشرينيات","الثلاثينيات","الأربعينيات","الخمسينيات"], correctAnswer:2 },
+        { id:66, question:"ما اسم الجمعية النسائية التي تأسست في مرحلة الإمارة؟", options:["جمعية الهلال الأحمر","جمعية الاتحاد النسائي","جمعية الأمومة والطفولة","جمعية تنمية المرأة"], correctAnswer:1 },
+        { id:67, question:"كم كان عدد الأطباء تقريبًا في إمارة شرقي الأردن؟", options:["أقل من 10","حوالي 30","أكثر من 100","أكثر من 500"], correctAnswer:1 },
+        { id:68, question:"متى تأسست وزارة الصحة في الأردن؟", options:["مع تأسيس الإمارة 1921","بعد توقيع الاتفاقية 1928","بعد الاستقلال 1946","بعد إعلان المملكة 1947"], correctAnswer:2 },
+        { id:69, question:"أي من الشخصيات التالية كان من زعماء حكومة عجلون المحلية؟", options:["مظهر أرسلان","رفيقان المجالي","علي خلف الشرابري","محمد علي المغربي"], correctAnswer:2 },
+        { id:70, question:"أي من الحكومات المحلية التالية لم تندرج تحت حكومة عجلون؟", options:["حكومة دير يوسف","حكومة عجلون","حكومة الوسطية","حكومة جرش"], correctAnswer:3 },
+        { id:71, question:"من كان رئيس حكومة جرش المحلية؟", options:["الشيخ كليب الشريدة","الشيخ راشد الخزاعي","محمد علي المغربي","الشيخ ناصر الزعبي"], correctAnswer:2 },
+        { id:72, question:"ما اسم الكتاب الذي ألفه فردريك بيك؟", options:["تاريخ شرقي الأردن وقبائلها","قصة الثورة العربية الكبرى","تأسيس الإمارة الأردنية","الجيش العربي"], correctAnswer:0 },
+        { id:73, question:"أي من المدن التالية كانت مركزًا للواء البلقاء حسب تقسيم 1927؟", options:["عمان","السلط","إربد","الكرك"], correctAnswer:1 },
+        { id:74, question:"أي من القوى العسكرية التالية كانت تشكل الحرس الخاص بالأمير عبد الله؟", options:["قوة الدرك","الكتيبة النظامية","قوة الهجانة","القوة السيارة"], correctAnswer:2 },
+        { id:75, question:"ما المهمة الأساسية للمحاكم الدينية المسيحية حسب القانون الأساسي؟", options:["القضايا الجزائية","قضايا الأحوال المدنية لأبناء الطائفة (كالزواج والطلاق)","القضايا التجارية","قضايا الأراضي"], correctAnswer:1 },
+        { id:76, question:"أي من البنود التالية كان من توصيات 'لجنة كنج-كربن'؟", options:["تطبيق وعد بلفور في فلسطين","رفض فكرة إنشاء وطن قومي لليهود في فلسطين","دعم الانتداب الفرنسي على سوريا","فصل الأردن عن سوريا"], correctAnswer:1 },
+        { id:77, question:"في أي عام قرر المؤتمر السوري العام إعلان استقلال سوريا وتتويج فيصل ملكًا؟", options:["1918","1919","1920","1921"], correctAnswer:2 },
+        { id:78, question:"أي من المدن التالية كانت مركزًا لحكومة السلط المحلية؟", options:["عمان","السلط","إربد","الكرك"], correctAnswer:1 },
+        { id:79, question:"ما اسم القوة العسكرية التي رافقت الأمير عبد الله من الحجاز وكان قوامها 400 فرد؟", options:["الكتيبة النظامية","قوة الدرك","قوة الهجانة","القوة السيارة"], correctAnswer:1 },
+        { id:80, question:"أي من البنود التالية كان من مطالب الأمير عبد الله خلال زيارته للندن (1922)؟", options:["ضم الأردن إلى العراق","عقد معاهدة مع بريطانيا تكفل الاستقلال","تطبيق الانتداب الفرنسي على الأردن","فتح باب الهجرة اليهودية"], correctAnswer:1 },
+        { id:81, question:"أي من المصادر التالية هو المرجع المذكور في نهاية الملف؟", options:["أبو رمان وآخرون (2024). مدخل إلى الثقافة الوطنية والمدنية.","تاريخ الأردن في القرن العشرين","وثائق الثورة العربية الكبرى","مذكرات الأمير عبد الله"], correctAnswer:0 },
+        { id:82, question:"ما الاسم الذي كان يطلق على القوات التي شكلت الكتيبة الاحتياطية (الخيالة)؟", options:["قوة الدرك","الكتيبة النظامية","قوة الهجانة","الخيالة"], correctAnswer:3 },
+        { id:83, question:"أي من الاتفاقيات كفلت الإبقاء على الوحدة الجمركية بين شرقي الأردن وفلسطين؟", options:["اتفاقية سايكس-بيكو","اتفاقية القدس 1921","الاتفاقية الأردنية البريطانية 1928","معاهدة لندن 1946"], correctAnswer:2 },
+        { id:84, question:"أي من المؤتمرات الوطنية الأردنية عقد في إربد؟", options:["المؤتمر الأول","المؤتمر الثاني","المؤتمر الثالث","المؤتمر الرابع"], correctAnswer:2 },
+        { id:85, question:"أي من المدن التالية كانت مركزًا للواء معان حسب تقسيم 1927؟", options:["معان","العقبة","الطفيلة","الكرك"], correctAnswer:0 },
+        { id:86, question:"أي من المحاصيل أو المهن التالية كانت تمثل عمل غالبية سكان البادية؟", options:["الزراعة","الرعي وتربية المواشي","التجارة","الصناعة"], correctAnswer:1 },
+        { id:87, question:"أي من المناطق التالية كانت تخدمها المدارس المتنقلة للبدو حسب توفر المياه والمراعي؟", options:["بين عمان والزرقاء","بين إربد وجرش","بين الأزرق والموقر (لبدو الشمال)","بين الكرك والطفيلة"], correctAnswer:2 },
+        { id:88, question:"أي من المراكز التالية كان مركزًا لتدريب الجيش العربي ومكافحة الأمية عام 1946؟", options:["مركز الزرقاء","مركز عمان","مركز الغباطي","مركز معان"], correctAnswer:2 },
+        { id:89, question:"أي من المهن التالية لم تذكر كحرفة لسكان المدن في عهد الإمارة؟", options:["الحرفيون","التجار","الموظفون","الصيادون"], correctAnswer:3 },
+        { id:90, question:"أي من الطوائف الدينية شكلت أقلية في المجتمع الأردني خلال عهد الإمارة؟", options:["المسلمون السنة","المسيحيون العرب","الدروز","الشيعة"], correctAnswer:1 },
+        { id:91, question:"أي من الدول المجاورة لم يذكر أن مواطنيها قدموا إلى الأردن للعمل في التجارة والإدارة؟", options:["سوريا","لبنان","فلسطين","مصر"], correctAnswer:3 },
+        { id:92, question:"أي من الخدمات التالية لم تذكر أنها كانت متوفرة في مدن عهد الإمارة؟", options:["المدارس الكبرى","دوائر الحكم","المطارات الدولية","الأسواق"], correctAnswer:2 },
+        { id:93, question:"أي من الصعوبات التالية لم تذكر كتحد واجه التعليم في بدايات عهد الإمارة؟", options:["انشغال الدولة بتأسيس الأمن والمؤسسات","قلة عدد المدارس والمعلمين","عدم استقرار البدو وتنقلهم الدائم","منع الفتيات من التعليم"], correctAnswer:3 },
+        { id:94, question:"أي من الإنجازات التالية تحققت بموجب الاتفاقية الأردنية البريطانية (1928) من وجهة النظر الرسمية؟", options:["ضم الأردن إلى فلسطين","اعتراف بريطاني ودولي بالكيان السياسي الأردني","إنهاء الانتداب فورًا","تطبيق وعد بلفور على الأردن"], correctAnswer:1 },
+        { id:95, question:"أي من المبادئ اتبعها الأمير عبد الله لنزع الاستقلال من البريطانيين حسب 'قضية النقاش'؟", options:["مبدأ المواجهة المسلحة","مبدأ (خذ وطالب) أو الخطوات المتدرجة","مبدأ العزلة والانطواء","مبدأ الاعتماد على القوى الدولية الأخرى فقط"], correctAnswer:1 },
+        { id:96, question:"أي من المجالات التالية ركز عليه التعليم في بدايات عهد الإمارة؟", options:["اللغات الأجنبية فقط","العلوم التطبيقية فقط","الأساسيات (القراءة، الحساب، مبادئ القرآن)","الفنون والآداب فقط"], correctAnswer:2 },
+        { id:97, question:"أي من الأحداث التالية حدث في 25 أيار 1946؟", options:["تأسيس إمارة شرقي الأردن","إعلان الاستقلال وإعلان المملكة الأردنية الهاشمية","توقيع الاتفاقية الأردنية البريطانية","تعريب قيادة الجيش"], correctAnswer:1 },
+        { id:98, question:"أي من الشخصيات التالية كان قائدًا للجيش العربي بعد فردريك بيك؟", options:["هربرت صموئيل","الكابتن بيك","جون كلوب","رشيد طليع"], correctAnswer:2 },
+        { id:99, question:"أي من المدن التالية لم تذكر كمركز إداري أو سياسي رئيسي في عهد الإمارة؟", options:["عمان","السلط","إربد","العقبة"], correctAnswer:3 },
+        { id:100, question:"ما هو المصدر الرئيسي للضغط المالي على إمارة شرقي الأردن خلال الانتداب حسب النص؟", options:["المعونة البريطانية التي كانت وسيلة للضغط","القروض العربية","عائدات ضريبة الدخل","المساعدات الدولية"], correctAnswer:0 }
+    ];
+
+    // خلط الخيارات عشوائياً
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    const processedQuestions = questionsData.map(q => {
+        const optsWithIdx = q.options.map((txt, idx) => ({ text: txt, origIdx: idx }));
+        const shuffled = shuffleArray([...optsWithIdx]);
+        const newCorrect = shuffled.findIndex(opt => opt.origIdx === q.correctAnswer);
+        return { id: q.id, question: q.question, options: shuffled.map(opt => opt.text), correctAnswer: newCorrect };
+    });
+
+    // دوال العرض الجديدة - عرض "فخورة☝🏻" من جنب الشاشة عند الإجابة الصحيحة
+    function showCorrectMessage() {
+        const side = Math.random() < 0.5 ? 'left' : 'right';
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `side-message ${side}`;
+        msgDiv.innerHTML = 'فخورة☝🏻';
+        document.body.appendChild(msgDiv);
+        setTimeout(() => msgDiv.remove(), 1000);
+    }
+
+    function showErrorMsg() {
+        const msg = document.createElement('div');
+        msg.className = 'error-message';
+        msg.textContent = 'لابوبو ركّز 🤨';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 500);
+    }
+
+    // باقي كود الاختبار (نفس السابق مع استدعاء showCorrectMessage بدلاً من showCelebration)
+    const timerElement = document.getElementById('timer');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const questionsContainer = document.getElementById('questions-container');
+    const correctCountElement = document.getElementById('correct-count');
+    const incorrectCountElement = document.getElementById('incorrect-count');
+    const remainingCountElement = document.getElementById('remaining-count');
+    const resultSection = document.getElementById('result-section');
+    const finalScoreElement = document.getElementById('final-score');
+    const resultDetailsElement = document.getElementById('result-details');
+    const resultTimeElement = document.getElementById('result-time');
+    const restartBtn = document.getElementById('restart-btn');
+    const startBtn = document.getElementById('start-btn');
+
+    let userAnswers = new Array(processedQuestions.length).fill(null);
+    let correctAnswers = 0, incorrectAnswers = 0, startTime = null, timerInterval = null, isQuizStarted = false, isQuizFinished = false;
+
+    function startTimer() { startTime = new Date(); timerInterval = setInterval(updateTimer, 1000); }
+    function updateTimer() { if(!startTime) return; const e = new Date(new Date() - startTime); timerElement.textContent = `${String(e.getUTCHours()).padStart(2,'0')}:${String(e.getUTCMinutes()).padStart(2,'0')}:${String(e.getUTCSeconds()).padStart(2,'0')}`; }
+    function stopTimer() { clearInterval(timerInterval); }
+    function getElapsedTime() { if(!startTime) return {hours:0,minutes:0,seconds:0}; const e = new Date(new Date() - startTime); return {hours:e.getUTCHours(), minutes:e.getUTCMinutes(), seconds:e.getUTCSeconds()}; }
+
+    function renderAllQuestions() {
+        questionsContainer.innerHTML = '';
+        processedQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div'); qDiv.className = 'question-item'; qDiv.id = `question-${idx}`;
+            const letters = ['أ','ب','ج','د'];
+            let optsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                let cls = 'option';
+                if(userAnswers[idx] !== null && isQuizStarted) cls += ' disabled';
+                if(userAnswers[idx] === optIdx) { cls += ' selected'; if(optIdx === q.correctAnswer) cls += ' correct'; else cls += ' incorrect'; }
+                if(userAnswers[idx] !== null && optIdx === q.correctAnswer && userAnswers[idx] !== optIdx) cls += ' correct';
+                optsHtml += `<div class="${cls}" data-qidx="${idx}" data-oidx="${optIdx}"><div class="option-letter">${letters[optIdx]}</div><div class="option-text">${opt}</div></div>`;
+            });
+            qDiv.innerHTML = `<div class="question-header"><div class="question-number">${q.id}</div><div class="question-title">السؤال ${q.id}</div></div><div class="question-text">${q.question}</div><div class="options-container">${optsHtml}</div>`;
+            questionsContainer.appendChild(qDiv);
+        });
+        document.querySelectorAll('.option').forEach(opt => opt.addEventListener('click', handleOptionClick));
+        updateProgress();
+    }
+
+    function handleOptionClick(e) {
+        if(!isQuizStarted || isQuizFinished) return;
+        const el = e.currentTarget;
+        const qidx = parseInt(el.dataset.qidx), oidx = parseInt(el.dataset.oidx);
+        if(userAnswers[qidx] !== null) return;
+        userAnswers[qidx] = oidx;
+        const isCorrect = (oidx === processedQuestions[qidx].correctAnswer);
+        if(isCorrect) {
+            correctAnswers++; correctCountElement.textContent = correctAnswers;
+            showCorrectMessage(); // عرض "فخورة☝🏻"
+        } else {
+            incorrectAnswers++; incorrectCountElement.textContent = incorrectAnswers;
+            showErrorMsg();
+        }
+        remainingCountElement.textContent = processedQuestions.length - (correctAnswers+incorrectAnswers);
+        updateQuestionUI(qidx);
+        updateProgress();
+        if(userAnswers.every(a => a !== null)) finishQuiz();
+    }
+
+    function updateQuestionUI(qidx) {
+        const q = processedQuestions[qidx];
+        const qDiv = document.getElementById(`question-${qidx}`);
+        const opts = qDiv.querySelectorAll('.option');
+        opts.forEach((opt, idx) => {
+            opt.classList.add('disabled');
+            if(userAnswers[qidx] === idx) { opt.classList.add('selected'); if(idx === q.correctAnswer) opt.classList.add('correct'); else opt.classList.add('incorrect'); }
+            else if(idx === q.correctAnswer && userAnswers[qidx] !== null) opt.classList.add('correct');
+        });
+    }
+
+    function updateProgress() { const a = userAnswers.filter(v=>v!==null).length; const p = (a/processedQuestions.length)*100; progressFill.style.width=`${p}%`; progressText.textContent=`${Math.round(p)}% مكتمل`; }
+
+    function startQuiz() {
+        if(isQuizStarted) return;
+        isQuizStarted = true; startBtn.disabled = true; startBtn.innerHTML='<i class="fas fa-play"></i><span>الاختبار جارٍ</span>';
+        startBtn.style.opacity='0.7'; startBtn.style.cursor='not-allowed';
+        timerElement.textContent='00:00:00'; startTimer();
+        document.querySelectorAll('.option').forEach(o => o.classList.remove('disabled'));
+    }
+
+    function finishQuiz() {
+        isQuizFinished = true; stopTimer();
+        const score = Math.round((correctAnswers/processedQuestions.length)*100);
+        finalScoreElement.textContent = `${score}%`;
+        resultDetailsElement.textContent = `أجبت بشكل صحيح على ${correctAnswers} من أصل ${processedQuestions.length} سؤال`;
+        const e = getElapsedTime();
+        let t = "الوقت المستغرق: ";
+        if(e.hours>0) t+=`${e.hours} ساعة و `;
+        if(e.minutes>0) t+=`${e.minutes} دقيقة و `;
+        t+=`${e.seconds} ثانية`;
+        resultTimeElement.textContent = t;
+        resultSection.classList.add('show');
+        setTimeout(()=>resultSection.scrollIntoView({behavior:'smooth'}),500);
+    }
+
+    function restartQuiz() {
+        userAnswers.fill(null); correctAnswers=0; incorrectAnswers=0; isQuizStarted=false; isQuizFinished=false;
+        correctCountElement.textContent='0'; incorrectCountElement.textContent='0'; remainingCountElement.textContent=processedQuestions.length;
+        resultSection.classList.remove('show'); stopTimer(); timerElement.textContent='00:00:00';
+        startBtn.disabled=false; startBtn.innerHTML='<i class="fas fa-play"></i><span>بدء الاختبار</span>';
+        startBtn.style.opacity='1'; startBtn.style.cursor='pointer';
+        // إعادة خلط الخيارات
+        const newProcessed = questionsData.map(q => {
+            const optsIdx = q.options.map((t,i)=> ({text:t, originalIndex:i}));
+            const shuffled = shuffleArray([...optsIdx]);
+            const newCor = shuffled.findIndex(o=>o.originalIndex === q.correctAnswer);
+            return { id:q.id, question:q.question, options:shuffled.map(o=>o.text), correctAnswer:newCor };
+        });
+        processedQuestions.length = 0;
+        processedQuestions.push(...newProcessed);
+        renderAllQuestions();
+        window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    startBtn.addEventListener('click', startQuiz);
+    restartBtn.addEventListener('click', restartQuiz);
+    renderAllQuestions();
+    remainingCountElement.textContent = processedQuestions.length;
+
+    const bunny = document.getElementById('bunnyLoader');
+    bunny.addEventListener('click', () => {
+        bunny.style.transform = 'scale(1.2)';
+        setTimeout(() => bunny.style.transform = 'scale(1)', 300);
+        alert("🐇 أنت أرنب نشيط! ركّز وأجب صح 🐇");
+    });
+</script>
+</body>
+</html>
